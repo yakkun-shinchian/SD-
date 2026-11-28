@@ -165,7 +165,7 @@ function readQuestions(dir, ymd) {
 const md = (s) => String(s).replace(/\r/g, "").trim();
 const quote = (s) => md(s).split("\n").map((l) => `> ${l}`).join("\n");
 
-function buildNote(ymd, day, questions, programs, opts, attachDir) {
+function buildNote(ymd, day, questions, programs, opts, attachDir, chatNote) {
   const groups = new Map(); // programId -> { video:[], illust:[], ... }
   for (const [p, info] of day.files) {
     const k = kindOf(p);
@@ -181,10 +181,13 @@ function buildNote(ymd, day, questions, programs, opts, attachDir) {
   const copies = []; // { sha, path, dest }
   const L = [];
   L.push(`# ${ymd}（${weekday(ymd)}）の制作日報`, "");
-  L.push(`- 質問 **${questions.length}** 件 ／ 動画 **${counts.video}** 本 ／ イラスト **${counts.illust}** 枚 ／ 台本 **${counts.script}** 件 ／ 音声 **${counts.audio}** 本`);
+  const questionLabel = chatNote ? "Claude Code の質問" : "質問";
+  L.push(`- ${questionLabel} **${questions.length}** 件 ／ 動画 **${counts.video}** 本 ／ イラスト **${counts.illust}** 枚 ／ 台本 **${counts.script}** 件 ／ 音声 **${counts.audio}** 本`);
   L.push(`- 前日: [[${addDays(ymd, -1)}]] ・ 翌日: [[${addDays(ymd, 1)}]] ・ [[日報一覧]]`, "");
 
-  L.push("## ❓ 今日の質問", "");
+  if (chatNote) L.push(`- [[${chatNote}|この日の ChatGPT の質問・回答]]`, "");
+
+  L.push(chatNote ? "## ❓ 今日の質問（Claude Code）" : "## ❓ 今日の質問", "");
   if (!questions.length) L.push("_記録された質問はありません。_", "");
   questions.forEach((q, i) => {
     L.push(`### Q${i + 1}. ${md(q.prompt).split("\n")[0].slice(0, 60)}`);
@@ -302,7 +305,9 @@ function main() {
     const day = collectDay(ymd);
     const qs = readQuestions(qDir, ymd);
     const attachDir = `${base}/添付/${ymd}`;
-    const note = buildNote(ymd, day, qs, programs, o, attachDir);
+    const chatPath = `${base}/ChatGPT/日付別/ChatGPT-${ymd}`;
+    const chatNote = o.vault && fs.existsSync(path.join(o.vault, `${chatPath}.md`)) ? chatPath : "";
+    const note = buildNote(ymd, day, qs, programs, o, attachDir, chatNote);
     const notePath = path.join(dailyDir, `${ymd}.md`);
 
     if (o.dryRun) {
@@ -310,7 +315,7 @@ function main() {
       continue;
     }
     // 何もない日はノートを作らない（既にあれば更新する）
-    const empty = !note.questions && !day.files.size && !day.commits.length;
+    const empty = !chatNote && !note.questions && !day.files.size && !day.commits.length;
     if (empty && !fs.existsSync(notePath)) continue;
 
     fs.mkdirSync(dailyDir, { recursive: true });

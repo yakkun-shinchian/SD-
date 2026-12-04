@@ -298,9 +298,12 @@ loses the reader's place.
 に日記のように追記する。点と点をつなぐ（ノート同士の関連づけ）は Obsidian のリンク／グラフ機能に
 任せるので、こちらは「毎日、素直に書き残す」ことだけに集中する。
 
-- **保存先:** Obsidian Vault 内の `Daily/YYYY-MM-DD.md`（Vault のパスは各自の環境で設定。
-  未設定の場合は書き込まず、ユーザーに場所を確認する）。同じ日のノートがあれば末尾に追記し、
-  上書きしない。
+- **保存先:** 保管庫（`OBSIDIAN_VAULT`）の `NurseTube/日報/YYYY-MM-DD.md` の「## ✍️ メモ」欄
+  （`tools/obsidian-daily.mjs` の日報と同じノート。自動生成部分は触らない）。保管庫が未設定なら
+  書き込まず、ユーザーに場所を確認する。追記のみで上書きしない。
+- **過去の履歴とのつながり:** Claude の会話は `tools/obsidian-claude.py`、ChatGPT は
+  `tools/obsidian-chatgpt.py` で取り込む。`obsidian-claude.py` は最後に実行すると、保管庫全体を
+  キーワードでつなぐ `NurseTube/つながり/` を作り直す（手順は `docs/obsidian-claude.md`）。
 - **書く内容:** やったこと／変更したファイル／決めたこと・理由／つまずきと解決／次にやること。
   事実を簡潔に。感想や気づきは一行添えてよい。
 - **リンクの張り方:** 後から点と点が結ばれるよう、関連語は `[[ ]]` で囲む。

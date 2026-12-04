@@ -291,3 +291,40 @@ loses the reader's place.
 - Commit with clear, descriptive messages (existing history is in Japanese).
 - Push with `git push -u origin <branch>` and open a draft PR.
 - This is a static site, deployable as-is via GitHub Pages (root folder).
+
+## Daily log to Obsidian（毎日の記録）
+
+作業の区切りごと、またはセッション終了時に、その日やったことを **Obsidian のデイリーノート**
+に日記のように追記する。点と点をつなぐ（ノート同士の関連づけ）は Obsidian のリンク／グラフ機能に
+任せるので、こちらは「毎日、素直に書き残す」ことだけに集中する。
+
+- **保存先:** 保管庫（`OBSIDIAN_VAULT`）の `NurseTube/日報/YYYY-MM-DD.md` の「## ✍️ メモ」欄
+  （`tools/obsidian-daily.mjs` の日報と同じノート。自動生成部分は触らない）。保管庫が未設定なら
+  書き込まず、ユーザーに場所を確認する。追記のみで上書きしない。
+- **過去の履歴とのつながり:** Claude の会話は `tools/obsidian-claude.py`、ChatGPT は
+  `tools/obsidian-chatgpt.py` で取り込む。`obsidian-claude.py` は最後に実行すると、保管庫全体を
+  キーワードでつなぐ `NurseTube/つながり/` を作り直す（手順は `docs/obsidian-claude.md`）。
+- **書く内容:** やったこと／変更したファイル／決めたこと・理由／つまずきと解決／次にやること。
+  事実を簡潔に。感想や気づきは一行添えてよい。
+- **リンクの張り方:** 後から点と点が結ばれるよう、関連語は `[[ ]]` で囲む。
+  例: `[[NurseTube]]` `[[RadioDeck]]` `[[VentSim]]` `[[VOICEVOX]]` `[[labs]]` `[[dx]]`。
+  タグは `#開発` `#学習` のように最小限に。
+- **書式（テンプレート）:**
+
+```markdown
+---
+date: YYYY-MM-DD
+tags: [daily]
+---
+## やったこと
+- [[プロジェクト名]] で〇〇を実装（`ファイル名`）
+## 決めたこと・理由
+- 〇〇にした。理由は△△
+## つまずき → 解決
+- …
+## 次にやること
+- [ ] …
+```
+
+- **守ること:** 患者情報・個人情報・認証情報（APIキー等）は記録しない。
+  本文は です・ます調ではなく簡潔な常体の箇条書きでよい（日記は本人用のため）。

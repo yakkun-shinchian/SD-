@@ -1,0 +1,48 @@
+{
+  "image": "source.png",
+  "source_size": [1080, 1920],
+  "background": "#000000",
+  "duration": 30,
+  "output": {"file": "C2_30s.mp4", "size": [1080, 1920], "fps": 30},
+  "fade": {"in": 0, "out": 0},
+  "subtitles": false,
+  "camera_max_zoom": 1.22,
+  "anchors": {
+    "class": [56, 238, 185, 35],
+    "generic_1": [58, 463, 222, 47],
+    "brand_1": [58, 552, 198, 43],
+    "generic_2": [57, 1037, 227, 40],
+    "brand_2": [58, 1127, 226, 43],
+    "key": [648, 1795, 149, 33]
+  },
+  "narration": {
+    "speed": 1.3,
+    "segments": [
+      {"id": "intro", "at": 0.1, "speak": "くすりのちずをみてみましょう。", "wav": "voice/intro.wav"},
+      {"id": "n1", "at": 2.9, "speak": "こうぴーでぃーわんこうたい。", "wav": "voice/n1.wav"},
+      {"id": "n2", "at": 7.0, "speak": "にぼるまぶ。", "wav": "voice/n2.wav"},
+      {"id": "n3", "at": 11.1, "speak": "おぷじーぼ、というしょうひんめいです。", "wav": "voice/n3.wav"},
+      {"id": "n4", "at": 15.2, "speak": "ぺむぶろりずまぶ。", "wav": "voice/n4.wav"},
+      {"id": "n5", "at": 19.3, "speak": "きいとるーだ、というしょうひんめいです。", "wav": "voice/n5.wav"},
+      {"id": "n6", "at": 23.5, "speak": "じょうけんがつくことにも、ちゅうもくしましょう。", "wav": "voice/n6.wav"}
+    ]
+  },
+  "camera": [
+    {"at": 0, "focus": "full", "move": 0},
+    {"at": "n1.start-0.55", "focus": "class", "move": 0.55},
+    {"at": "n2.start-0.55", "focus": "generic_1", "move": 0.55},
+    {"at": "n3.start-0.55", "focus": "brand_1", "move": 0.55},
+    {"at": "n4.start-0.55", "focus": "generic_2", "move": 0.55},
+    {"at": "n5.start-0.55", "focus": "brand_2", "move": 0.55},
+    {"at": "n6.start-0.55", "focus": "key", "move": 0.55},
+    {"at": 27.5, "focus": "full", "move": 0.7}
+  ],
+  "overlays": [
+    {"type": "underline", "target": "class", "color": "#45DF95", "start": "n1.start", "dur": 0.30, "until": "n1.end", "width": 5, "offset": 3, "slope": 0, "seed": 11},
+    {"type": "underline", "target": "generic_1", "color": "#55ADFF", "start": "n2.start", "dur": 0.30, "until": "n2.end", "width": 5, "offset": 2, "slope": 0, "seed": 12},
+    {"type": "underline", "target": "brand_1", "color": "#FFE05A", "start": "n3.start", "dur": 0.30, "until": "n3.end", "width": 5, "offset": 2, "slope": 0, "seed": 13},
+    {"type": "underline", "target": "generic_2", "color": "#FF9B47", "start": "n4.start", "dur": 0.30, "until": "n4.end", "width": 5, "offset": 2, "slope": 0, "seed": 14},
+    {"type": "underline", "target": "brand_2", "color": "#FF81B8", "start": "n5.start", "dur": 0.30, "until": "n5.end", "width": 5, "offset": 2, "slope": 0, "seed": 15},
+    {"type": "box", "target": "key", "color": "#CCFF00", "start": "n6.start", "dur": 0.38, "until": "n6.end", "width": 5, "pad": 3, "radius": 7, "seed": 16}
+  ]
+}

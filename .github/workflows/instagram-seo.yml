@@ -27,7 +27,7 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://yakkun-shinchian.github.io/SD-' }}
           GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
-          IG_HANDLE: ${{ vars.IG_HANDLE }}
+          IG_HANDLE: ${{ vars.IG_HANDLE || 'yakubon_studio' }}
         run: node tools/build-video-pages.mjs
       - name: 変更をコミット
         run: |

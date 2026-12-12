@@ -8,7 +8,7 @@
 // 任意の環境変数:
 //   SITE_URL          公開 URL（末尾スラッシュなし）。既定は GitHub Pages の URL
 //   GSC_VERIFICATION  Google Search Console の所有権確認コード（meta タグ方式）
-//   IG_HANDLE         Instagram のアカウント名（@ なし）。ページ内のフォロー導線に使います
+//   IG_HANDLE         Instagram のアカウント名（@ なし、既定 yakubon_studio）。ページ内のフォロー導線に使います
 //
 // videos.json の各要素で手動上書きできる項目:
 //   keyword  検索で上位を狙う言葉（例: "骨髄内輸液 看護 手順"）。タイトルと説明文の先頭に入ります
@@ -24,7 +24,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = join(ROOT, "videos");
 const SITE = (process.env.SITE_URL || "https://yakkun-shinchian.github.io/SD-").replace(/\/$/, "");
 const GSC = process.env.GSC_VERIFICATION || "";
-const HANDLE = (process.env.IG_HANDLE || "").replace(/^@/, "");
+const HANDLE = (process.env.IG_HANDLE || "yakubon_studio").replace(/^@/, "");
 const BRAND = "YAKUBON STUDIO";
 const GENRE = "看護・医療解説";
 

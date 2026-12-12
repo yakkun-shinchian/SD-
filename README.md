@@ -320,3 +320,31 @@ const IMAGES = {
 ---
 
 学習コンテンツのサンプルは一般的な看護学習のトピックに基づく構成例です。実際の学習・国家試験対策には、公式テキストや最新のガイドラインもあわせてご確認ください。
+
+## Instagram 動画の検索対策（Google / Yahoo! JAPAN）
+
+直近 45 日の Instagram 動画（リール）を自動で取得し、1 本ごとに検索向けの解説ページ（`videos/`）を作ります。
+各ページには動画の構造化データ（VideoObject）、canonical、OGP、パンくずが入り、`sitemap.xml`（動画サイトマップ付き）と `robots.txt` も生成されます。
+Yahoo! JAPAN は Google の検索エンジンを使っているため、Google 向けの対策がそのまま効きます。
+
+### 初回の準備（1 回だけ）
+
+1. Instagram をプロアカウント（クリエイターまたはビジネス）にします。
+2. Meta for Developers で「Instagram API with Instagram Login」のアプリを作り、長期アクセストークンを発行します（有効期限は 60 日です。期限前に作り直して登録し直してください）。
+3. GitHub の Settings → Secrets and variables → Actions に `IG_ACCESS_TOKEN` を登録します。
+   任意で、Variables に `IG_HANDLE`（アカウント名）と `GSC_VERIFICATION`（Search Console の確認コード）を登録します。
+4. Settings → Pages で GitHub Pages を有効にします（ブランチのルートを公開）。
+5. Google Search Console にサイトを登録し、`sitemap.xml` を送信します。
+
+その後は GitHub Actions（`.github/workflows/instagram-seo.yml`）が毎日、取得・ページ生成・コミットを行います。Actions 画面の「Run workflow」で今すぐ実行することもできます。
+
+### 手元で実行する場合
+
+```bash
+IG_ACCESS_TOKEN=xxxx node tools/fetch-instagram.mjs   # videos/videos.json を更新
+IG_HANDLE=アカウント名 node tools/build-video-pages.mjs  # videos/*.html・sitemap.xml・robots.txt を生成
+```
+
+### 順位を上げるための手動調整
+
+`videos/videos.json` の各動画に `keyword`（狙う検索語。例: `"骨髄内輸液 看護 手順"`）、`points`（要点の配列）、`summary`（説明文）を書き足すと、タイトルと本文に反映されます。自動取得で上書きされることはありません。
